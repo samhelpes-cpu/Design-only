@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --color-vermillion: #E8420F;
+}
+
+:root {
+  --bg: #0A0A0A;
+  --fg: #F5F5F7;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.1);
+  --nav-bg: rgba(10, 10, 10, 0.7);
+}
+
+[data-theme='light'] {
+  --bg: #ffffff;
+  --fg: #141414;
+  --card-bg: #f8f8f8;
+  --border: #e2e2e2;
+  --nav-bg: rgba(255, 255, 255, 0.7);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.frosted {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: var(--nav-bg);
+}
+
+.headline-confidence {
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+  text-wrap: balance;
+}
+
+.badge-design {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  width: fit-content;
+  margin-bottom: 16px;
+}
+
+[data-theme='light'] .badge-design {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.circle-glow {
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(232, 66, 15, 0.08) 0%, rgba(232, 66, 15, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
